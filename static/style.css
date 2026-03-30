@@ -1,0 +1,125 @@
+:root {
+	--bg-1: #f6f3ec;
+	--bg-2: #e8dfcf;
+	--ink: #1e1c18;
+	--ink-muted: #5e574a;
+	--accent: #da5a2a;
+	--accent-dark: #a63c17;
+	--panel: #fff9ef;
+	--shadow: rgba(32, 24, 9, 0.14);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	color: var(--ink);
+	background:
+		radial-gradient(circle at 10% 20%, rgba(218, 90, 42, 0.22), transparent 40%),
+		radial-gradient(circle at 90% 10%, rgba(55, 128, 109, 0.18), transparent 40%),
+		linear-gradient(140deg, var(--bg-1), var(--bg-2));
+	font-family: "Space Grotesk", sans-serif;
+}
+
+.layout {
+	width: min(980px, 92vw);
+	margin: 4rem auto;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 2rem;
+	align-items: stretch;
+}
+
+.panel,
+.image-stage {
+	background: var(--panel);
+	border: 2px solid rgba(30, 28, 24, 0.12);
+	border-radius: 20px;
+	box-shadow: 0 18px 38px var(--shadow);
+}
+
+.panel {
+	padding: 2rem;
+}
+
+.eyebrow {
+	font-family: "IBM Plex Mono", monospace;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	margin: 0 0 0.5rem;
+	color: var(--ink-muted);
+}
+
+h1 {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 3rem);
+	line-height: 1;
+}
+
+.subtitle {
+	margin: 1rem 0 1.8rem;
+	color: var(--ink-muted);
+	max-width: 32ch;
+}
+
+#load-image-btn {
+	border: none;
+	background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+	color: #fff;
+	padding: 0.9rem 1.3rem;
+	font-size: 1rem;
+	font-weight: 700;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+#load-image-btn:hover {
+	transform: translateY(-2px);
+	filter: brightness(1.04);
+}
+
+#load-image-btn:disabled {
+	cursor: wait;
+	opacity: 0.75;
+}
+
+.status {
+	margin-top: 1rem;
+	font-family: "IBM Plex Mono", monospace;
+	color: var(--ink-muted);
+}
+
+.image-stage {
+	display: grid;
+	place-items: center;
+	min-height: 380px;
+	padding: 1.5rem;
+}
+
+#digit-canvas {
+	width: min(65vw, 420px);
+	aspect-ratio: 1 / 1;
+	image-rendering: pixelated;
+	border: 8px solid rgba(30, 28, 24, 0.18);
+	border-radius: 10px;
+	background: #000;
+}
+
+@media (max-width: 820px) {
+	.layout {
+		margin: 1.5rem auto 2rem;
+		grid-template-columns: 1fr;
+	}
+
+	.panel {
+		padding: 1.4rem;
+	}
+
+	.image-stage {
+		min-height: 320px;
+	}
+}
