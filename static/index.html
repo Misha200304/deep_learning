@@ -3,26 +3,51 @@
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>MNIST Viewer</title>
+	<title>MNIST Inference Lab</title>
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+	<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
 	<link rel="stylesheet" href="style.css" />
 </head>
 <body>
-	<main class="layout">
-		<section class="panel">
-			<p class="eyebrow">PyTorch MNIST</p>
-			<h1>Random Digit Explorer</h1>
-			<p class="subtitle">Click the button to fetch one random image from your training set.</p>
+	<main class="app-shell">
+		<header class="headline">
+			<p class="kicker">PyTorch x MNIST</p>
+			<h1>Digit Inference Pipeline</h1>
+			<p>Load a random training image, then run it through the network and inspect the prediction.</p>
+		</header>
 
-			<button id="load-image-btn" type="button">Load Random Image</button>
-			<p id="status" class="status">Ready.</p>
+		<section class="pipeline" aria-label="Inference pipeline">
+			<article class="stage card">
+				<h2>Input Image</h2>
+				<div class="canvas-wrap">
+					<canvas id="digit-canvas" width="28" height="28"></canvas>
+				</div>
+				<p class="meta">Index: <span id="image-index">-</span></p>
+				<button id="load-image-btn" type="button">Load Random Image</button>
+			</article>
+
+			<article class="stage card center-stage" aria-label="Network visualization">
+				<h2>Neural Network</h2>
+				<div id="network-visual" class="network" role="img" aria-label="Layered network visualization">
+					<div class="layer layer-a"></div>
+					<div class="layer layer-b"></div>
+					<div class="layer layer-c"></div>
+				</div>
+				<p class="meta">Flatten -> Dense(128) -> Dense(64) -> Dense(10)</p>
+				<button id="predict-btn" type="button">Send Through Network</button>
+			</article>
+
+			<article class="stage card">
+				<h2>Prediction</h2>
+				<p class="prediction">Predicted: <span id="predicted-digit">-</span></p>
+				<p class="prediction">Actual: <span id="actual-digit">-</span></p>
+				<p id="result-face" class="result-face" aria-live="polite">🙂</p>
+				<p id="result-text" class="meta">Load an image to begin.</p>
+			</article>
 		</section>
 
-		<section class="image-stage" aria-label="MNIST output image area">
-			<canvas id="digit-canvas" width="28" height="28"></canvas>
-		</section>
+		<p id="status" class="status">Ready.</p>
 	</main>
 
 	<script src="script.js"></script>
